@@ -1,0 +1,33 @@
+ARG BASE_IMAGE=ghcr.io/openclaw/openclaw:latest
+
+FROM docker:28-cli AS dockercli
+FROM golang:1.25.8-bookworm AS gobin
+FROM ghcr.io/astral-sh/uv:0.7.22 AS uvbin
+FROM ${BASE_IMAGE}
+
+ENV GOROOT=/usr/local/go \
+    GOPATH=/home/node/go \
+    GOBIN=/home/node/.local/bin \
+    NPM_CONFIG_PREFIX=/home/node/.npm-global \
+    PATH=/home/node/.local/bin:/home/node/.npm-global/bin:/usr/local/go/bin:${PATH}
+
+USER root
+COPY skills-images/install-common-tools.sh /tmp/install-common-tools.sh
+RUN chmod +x /tmp/install-common-tools.sh \
+  && /tmp/install-common-tools.sh \
+  && rm /tmp/install-common-tools.sh \
+  && corepack enable \
+  && corepack prepare pnpm@latest --activate \
+  && mkdir -p /home/node/.local/bin /home/node/go /home/node/.npm-global \
+  && chown -R node:node /home/node/.local /home/node/go /home/node/.npm-global
+COPY --from=gobin /usr/local/go /usr/local/go
+COPY --from=uvbin /uv /uvx /usr/local/bin/
+COPY --from=dockercli /usr/local/bin/docker /usr/local/bin/docker
+COPY --from=dockercli /usr/local/libexec/docker /usr/local/libexec/docker
+
+USER node
+RUN npm install -g clawhub@latest @google/gemini-cli@latest @steipete/summarize@latest \
+  && go install github.com/Hyaxia/blogwatcher/cmd/blogwatcher@latest \
+  && go install github.com/steipete/gogcli/cmd/gog@latest \
+  && go install github.com/steipete/songsee/cmd/songsee@latest \
+  && which openclaw docker go clawhub gemini summarize blogwatcher gog songsee
