@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/hetzclaw-banner.png" alt="HetzClaw" width="978" />
+</p>
+
 # HetzClaw
 
 HetzClaw is a self-hosted control plane for running and operating multiple OpenClaw or Clawbot agents on the same VPS.
