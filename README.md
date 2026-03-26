@@ -1,9 +1,5 @@
 <p align="center">
-  <img src="./public/hetzclaw-workspace.png" alt="HetzClaw instance workspace" width="1000" />
-</p>
-
-<p align="center">
-  <img src="./public/hetzclaw-fleet.png" alt="HetzClaw fleet operations" width="1000" />
+  <img src="./public/hetzclaw-banner.png" alt="HetzClaw" width="978" />
 </p>
 
 # HetzClaw
@@ -44,7 +40,13 @@ The control plane itself does not replace OpenClaw. It wraps a predictable deplo
 
 ## Screenshots
 
-![HetzClaw fleet dashboard](./control-panel-dashboard-current.png)
+### Fleet operations
+
+![HetzClaw fleet operations](./public/hetzclaw-fleet.png)
+
+### Instance workspace
+
+![HetzClaw instance workspace](./public/hetzclaw-workspace.png)
 
 ## Repository Layout
 
