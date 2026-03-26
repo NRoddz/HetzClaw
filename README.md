@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="./public/hetzclaw-banner.png" alt="HetzClaw" width="978" />
+  <img src="./public/hetzclaw-workspace.png" alt="HetzClaw instance workspace" width="1000" />
+</p>
+
+<p align="center">
+  <img src="./public/hetzclaw-fleet.png" alt="HetzClaw fleet operations" width="1000" />
 </p>
 
 # HetzClaw
