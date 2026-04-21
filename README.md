@@ -4,7 +4,7 @@
 
 # HetzClaw
 
-HetzClaw is a self-hosted control plane for running and operating multiple OpenClaw or Clawbot agents on the same VPS.
+HetzClaw is a self-hosted control planel for running and operating multiple OpenClaw or Clawbot agents on the same VPS.
 
 It gives you one place to provision instances, inspect drift, edit mounted config, review action history, import existing runtimes, manage persistent memory, and roll forward to newer OpenClaw releases without dropping into raw Docker for every task.
 
